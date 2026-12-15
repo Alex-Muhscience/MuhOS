@@ -248,3 +248,38 @@ hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("serpantinum ipc call muhos missionCo
 hl.gesture({ fingers = 3, direction = "up", action = {
   finish = function() hl.dispatch(hl.dsp.exec_cmd("serpantinum ipc call muhos missionControl")) end,
 } })
+
+-- Title bars for apps without client-side decorations, via the hyprbars
+-- plugin shipped in this package (omarchy-hyprland-titlebars). The plugin is
+-- compiled for the Hyprland version in Requires:; if it is missing or fails
+-- to load, everything below is skipped and MuhOS behaves as before. Hyprland
+-- reloads the config once after loading a new plugin, which is when the
+-- hl.plugin.hyprbars namespace exists and the guarded block runs.
+hl.plugin.load("/usr/lib64/muhos/titlebars.so")
+if hl.plugin and hl.plugin.hyprbars then
+  hl.config({ plugin = { hyprbars = {
+    enabled = true,
+    bar_height = 30,
+    bar_color = "rgba(24,24,28,235)",
+    col = { text = "rgb(f0f0f5)" },
+    bar_title_enabled = true,
+    bar_app_icon = true,
+    bar_buttons_alignment = "left",
+    bar_text_align = "left",
+    bar_text_size = 12,
+    bar_padding = 8,
+    button_rounding = 4,
+    bar_part_of_window = true,
+    on_double_click = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle", window = "address:%WINDOW%" })']],
+  } } })
+  -- Traffic-light buttons, left to right like macOS.
+  hl.plugin.hyprbars.add_button({ bg_color = "rgb(ff5f57)", fg_color = "rgb(7a1f1f)", size = 14, icon = "×", shape = "close",
+    action = [[hyprctl dispatch 'hl.dsp.window.close({ window = "address:%WINDOW%" })']] })
+  hl.plugin.hyprbars.add_button({ bg_color = "rgb(febb2e)", fg_color = "rgb(6b5510)", size = 14, icon = "–", shape = "minimize",
+    action = [[hyprctl dispatch 'hl.dsp.window.move({ workspace = "special:minimized", window = "address:%WINDOW%", follow = false })']] })
+  hl.plugin.hyprbars.add_button({ bg_color = "rgb(28c840)", fg_color = "rgb(1a5c26)", size = 14, icon = "□", shape = "maximize",
+    action = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle", window = "address:%WINDOW%" })']] })
+  -- Apps that ask for or draw their own decorations (CSD) keep them; the bar
+  -- only appears on windows that request server-side decorations.
+  hl.window_rule({ name = "muhos-titlebars-csd", match = { class = ".*" }, ["hyprbars:no_bar"] = "csd" })
+end

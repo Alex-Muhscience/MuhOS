@@ -146,6 +146,10 @@ install -m 0644 packaging/fedora/hypr/autostart.lua "$share/hypr/config/autostar
 install -m 0644 packaging/fedora/hypr/variables.lua "$share/hypr/config/variables.lua"
 install -m 0644 packaging/fedora/hypr/muhos.lua "$share/hypr/config/muhos.lua"
 echo 'require("config/muhos")' >> "$share/hypr/hyprland.lua"
+# hyprbars plugin (title bars for apps without CSD); see
+# packaging/fedora/hypr/titlebars/README.md — must be rebuilt for the
+# Hyprland version in Requires: above.
+install -Dm 0755 packaging/fedora/hypr/titlebars/titlebars.so "%{_libdir}/%{name}/titlebars.so"
 install -Dm 0644 packaging/fedora/hypr/hyprland.lua "$share/skel/hyprland.lua"
 install -Dm 0644 config/serpantinum/settings.json "$share/defaults/settings.json"
 
@@ -224,6 +228,7 @@ dconf update &>/dev/null || :
 %dir %{_sysconfdir}/muhos
 %ghost %config(noreplace) %{_sysconfdir}/muhos/update.conf
 %{_libexecdir}/%{name}/
+%{_libdir}/%{name}/titlebars.so
 %{_datadir}/%{name}/
 %{_datadir}/wayland-sessions/muhos.desktop
 %{_datadir}/applications/muhos-settings.desktop
