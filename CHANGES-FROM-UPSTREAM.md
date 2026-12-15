@@ -126,6 +126,9 @@ Base: upstream Serpantinum v2.2.13 (snapshot `muhos-upstream-v2.2.13`). Labels a
 - muhos 0.1.3 (5af418f)
 - release script and docs for cutting releases (7618e23)
 - Title bars for apps without client-side decorations (12b89c7)
+- muhos 0.1.4 (84e3426)
+- Install titlebars.so into the buildroot (43ade17)
+- Split titlebars.so into an arch subpackage (69b5d51)
 
 ## MuhOS branding
 
