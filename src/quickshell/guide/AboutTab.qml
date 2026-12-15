@@ -384,7 +384,7 @@ GuideTab {
                 spacing: rootObj.s(12)
 
                 ClickButton {
-                    Layout.preferredWidth: rootObj.s(260)
+                    Layout.preferredWidth: rootObj.s(240)
                     Layout.preferredHeight: rootObj.s(42)
                     horizontalPadding: rootObj.s(14)
                     cornerRadius: ThemeBackend.borderRadius
@@ -396,6 +396,21 @@ GuideTab {
                     textColor: ThemeBackend.text
 
                     onTriggered: Quickshell.execDetached(["xdg-open", "https://github.com/Alex-Muhscience/MuhOS"])
+                }
+
+                ClickButton {
+                    Layout.preferredWidth: rootObj.s(240)
+                    Layout.preferredHeight: rootObj.s(42)
+                    horizontalPadding: rootObj.s(14)
+                    cornerRadius: ThemeBackend.borderRadius
+                    buttonText: I18n.t("muhos.menu.feedback")
+                    textFontSize: rootObj.s(13)
+                    buttonIcon: "󰋽"
+                    iconFontSize: rootObj.s(16)
+                    accentColor: ThemeBackend.surface0
+                    textColor: ThemeBackend.text
+
+                    onTriggered: Quickshell.execDetached(["xdg-open", "https://alex-muhscience.github.io/MuhOS/feedback.html"])
                 }
             }
         }

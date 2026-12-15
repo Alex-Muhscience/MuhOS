@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Give feedback on MuhOS</title>
+  <meta name="description" content="Tell the MuhOS team what works, what's broken, and what you'd like to see. Bugs, hardware reports, ideas and questions — the fastest way to reach us.">
+  <link rel="icon" href="muhos-tile.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="muhos-tile.svg" alt=""><span>MuhOS</span></a>
+      <ul>
+        <li><a href="./" class="hide-small">Overview</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="changelog.html" class="hide-small">Changelog</a></li>
+        <li><a href="contribute.html">Contribute</a></li>
+        <li><a href="feedback.html" aria-current="page">Feedback</a></li>
+        <li><a class="cta" href="download.html">Download</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero narrow" style="padding-bottom:24px">
+      <h1>Tell us what you think</h1>
+      <p class="lead">MuhOS is made in the open, and your experience on real hardware is the most useful feedback there is — even when everything works.</p>
+    </header>
+
+    <section style="padding-top:24px">
+      <div class="wrap">
+        <div class="grid three">
+          <div class="card">
+            <div class="icon" style="background:#ff3b30" aria-hidden="true">!</div>
+            <h3>Something's broken</h3>
+            <p>A window, the dock, sleep, sound or an app misbehaves. The bug form asks for your version, hardware and shell log.</p>
+            <p><a class="btn secondary" href="https://github.com/Alex-Muhscience/MuhOS/issues/new?template=bug_report.yml">Report a bug</a></p>
+          </div>
+          <div class="card">
+            <div class="icon" style="background:#34c759" aria-hidden="true">✓</div>
+            <h3>How it runs for you</h3>
+            <p>Tell us about your machine — laptop or desktop, GPU, monitors — even if MuhOS works perfectly on it.</p>
+            <p><a class="btn secondary" href="https://github.com/Alex-Muhscience/MuhOS/issues/new?template=hardware_report.yml">Hardware report</a></p>
+          </div>
+          <div class="card">
+            <div class="icon" style="background:#ff9500" aria-hidden="true">✦</div>
+            <h3>Ideas &amp; questions</h3>
+            <p>Suggest a feature, ask how something works, or say you'd like to help. Ideas are discussed before they're built.</p>
+            <p><a class="btn secondary" href="https://github.com/Alex-Muhscience/MuhOS/discussions">Join the discussion</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="narrow">
+        <h2>Write it here, send it there</h2>
+        <p class="section-lead" style="font-size:17px;margin-bottom:20px">Pick what your note is about, write it in your own words, and continue on GitHub — for bugs and hardware reports the form opens with your text already filled in.</p>
+        <form id="feedback-form">
+          <div class="field">
+            <label for="feedback-kind">What is it?</label>
+            <select id="feedback-kind" name="kind">
+              <option value="bug">Something's broken</option>
+              <option value="hardware">How MuhOS runs on my machine</option>
+              <option value="idea">An idea or feature</option>
+              <option value="question">A question</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="feedback-text">Your note</label>
+            <textarea id="feedback-text" name="text" rows="7" required
+              placeholder="What happened, what you expected, or what you'd like to see. The more detail, the faster it gets fixed."></textarea>
+          </div>
+          <button class="btn primary" type="submit">Continue on GitHub</button>
+          <p class="note" id="feedback-note" aria-live="polite"></p>
+        </form>
+        <p class="note">Sending needs a free GitHub account. Found a security problem? Please <a href="https://github.com/Alex-Muhscience/MuhOS/security/advisories/new">report it privately</a> instead of in public.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="narrow">
+        <h2>Include the details that help</h2>
+        <p>For bugs, these two commands give us the most useful information. Run them in a terminal and paste the output into the form:</p>
+        <pre data-copy><code>rpm -q muhos hyprland quickshell</code></pre>
+        <pre data-copy><code>journalctl --user -u muhos-shell -b</code></pre>
+        <p class="note">The shell log can be long — the part around the problem is enough. Screenshots are welcome too; you can drag them straight into the GitHub form.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <h4>MuhOS</h4>
+        <p>A Fedora-focused fork of <a href="https://github.com/ilyamiro/serpantinum">Serpantinum</a> by Illia Miroshnichenko. Free software under the AGPL-3.0.</p>
+        <p>Not affiliated with Apple, the GNOME Foundation or the Fedora Project.</p>
+      </div>
+      <div>
+        <h4>Get it</h4>
+        <ul>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="https://github.com/Alex-Muhscience/MuhOS/releases">All releases</a></li>
+          <li><a href="docs.html">Docs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <ul>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="https://github.com/Alex-Muhscience/MuhOS/discussions">Discussions</a></li>
+          <li><a href="https://github.com/Alex-Muhscience/MuhOS/issues">Report a bug</a></li>
+          <li><a href="contribute.html">Contribute</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Source</h4>
+        <ul>
+          <li><a href="https://github.com/Alex-Muhscience/MuhOS">GitHub</a></li>
+          <li><a href="https://github.com/Alex-Muhscience/MuhOS/blob/main/LICENSE.md">Licence</a></li>
+          <li><a href="https://github.com/Alex-Muhscience/MuhOS/blob/main/ASSETS.md">Asset licences</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="main.js" defer></script>
+</body>
+</html>

@@ -160,3 +160,37 @@ async function showChangelog() {
 }
 
 showChangelog();
+
+// Feedback page: pick a kind, write a note, continue on GitHub. Bug and
+// hardware notes open the matching issue form with the text filled in
+// (issue forms prefill fields by their template id); ideas and questions go
+// to Discussions, which can't be prefilled, so the note is copied instead.
+const feedbackForm = document.getElementById("feedback-form");
+if (feedbackForm) {
+  const kind = document.getElementById("feedback-kind");
+  const text = document.getElementById("feedback-text");
+  const note = document.getElementById("feedback-note");
+  const targets = {
+    bug: { url: `https://github.com/${REPO}/issues/new?template=bug_report.yml&what=`, hint: "Opens the bug form with your note filled in — add your MuhOS version and hardware, then submit." },
+    hardware: { url: `https://github.com/${REPO}/issues/new?template=hardware_report.yml&notes=`, hint: "Opens the hardware report form with your note filled in — add your machine details, then submit." },
+    idea: { url: `https://github.com/${REPO}/discussions`, hint: "Opens Discussions — your note is copied to the clipboard, so paste it into the new discussion." },
+    question: { url: `https://github.com/${REPO}/discussions`, hint: "Opens Discussions — your note is copied to the clipboard, so paste it into the new discussion." },
+    other: { url: `https://github.com/${REPO}/discussions`, hint: "Opens Discussions — your note is copied to the clipboard, so paste it into the new discussion." },
+  };
+  const current = () => targets[kind.value] || targets.other;
+  const updateNote = () => { note.textContent = current().hint; };
+  kind.addEventListener("change", updateNote);
+  updateNote();
+  feedbackForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const body = text.value.trim();
+    if (!body) { text.focus(); return; }
+    const target = current();
+    if (!target.url.includes("template=")) {
+      try { await navigator.clipboard.writeText(body); } catch { /* paste manually */ }
+      window.open(target.url, "_blank", "noopener");
+      return;
+    }
+    window.open(target.url + encodeURIComponent(body), "_blank", "noopener");
+  });
+}

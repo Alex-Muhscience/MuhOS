@@ -210,6 +210,18 @@ details p { color: var(--text-dim); }
   padding: 14px 18px; margin: 20px 0; color: var(--text-dim);
 }
 
+/* Feedback form */
+.field { margin-bottom: 18px; }
+.field label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.field select, .field textarea {
+  width: 100%; font: inherit; color: var(--text);
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 14px;
+}
+.field textarea { resize: vertical; min-height: 140px; }
+.field select:focus, .field textarea:focus { border-color: var(--accent); outline: none; }
+.field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+
 /* Footer */
 footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--text-dim); font-size: 14px; }
 footer .wrap { display: grid; gap: 24px; grid-template-columns: 2fr 1fr 1fr 1fr; }

@@ -81,6 +81,7 @@
   "menu": {
     "about": "About MuhOS",
     "exit_full_screen": "Exit Full Screen",
+    "feedback": "Send Feedback…",
     "full_screen": "Enter Full Screen",
     "lock": "Lock Screen",
     "log_out": "Log Out",

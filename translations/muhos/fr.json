@@ -81,6 +81,7 @@
   "menu": {
     "about": "À propos de MuhOS",
     "exit_full_screen": "Quitter le mode plein écran",
+    "feedback": "Envoyer un avis…",
     "full_screen": "Passer en mode plein écran",
     "lock": "Verrouiller l’écran",
     "log_out": "Fermer la session",
