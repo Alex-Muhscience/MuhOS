@@ -103,8 +103,7 @@ def installed_muhos():
 def muhos_versions():
     """MuhOS (package-managed): the installed muhos package and the newest
     MuhOS release's package for this Fedora version, as VERSION-RELEASE
-    without the dist tag (e.g. 0.1.0-0.16). Asked only on demand (when
-    Settings opens), never by the background timers."""
+    without the dist tag (e.g. 0.1.0-0.16)."""
     import json as _json
     local = installed_muhos()
     if not local:
@@ -123,7 +122,7 @@ def muhos_versions():
     releases = _json.loads(urllib.request.urlopen(req, timeout=5).read().decode("utf-8"))
     remote = local
     for asset in (releases[0].get("assets", []) if releases else []):
-        m = re.match(r"muhos-(\d[^-]*-[^-]+?)\.fc(\d+)\.noarch\.rpm$", asset.get("name", ""))
+        m = re.match(r"muhos-(\d[^-]*-[^-]+?)\.fc(\d+)\.(noarch|x86_64|aarch64)\.rpm$", asset.get("name", ""))
         if m and (not fedora or m.group(2) == fedora):
             remote = m.group(1)
     return local, remote
@@ -131,15 +130,11 @@ def muhos_versions():
 
 if package_managed:
     local_ver = re.sub(r"\.fc\d+$", "", local_ver)
-    if "--background" not in sys.argv:
-        try:
-            found = muhos_versions()
-            if found:
-                local_ver, remote_ver = found
-        except Exception:
-            remote_ver = local_ver
-    else:
-        local_ver = installed_muhos() or local_ver
+    try:
+        found = muhos_versions()
+        if found:
+            local_ver, remote_ver = found
+    except Exception:
         remote_ver = local_ver
 
 # MuhOS: a copy run from source (no package) is updated with git; it never

@@ -101,8 +101,7 @@ Item {
         Quickshell.execDetached(["bash", "-c", script]);
     }
 
-    // background: the timers' checks. MuhOS's updater.py does not go online
-    // for those on a package install; it only checks when Settings opens.
+    // background: the timers' checks.
     function checkUpdate(background) {
         if (typeof SystemInfo !== "undefined" && SystemInfo.osName.toLowerCase().indexOf("nixos") !== -1) return;
         if (typeof Caching === "undefined" || !Caching.serpantinumDir) return;
