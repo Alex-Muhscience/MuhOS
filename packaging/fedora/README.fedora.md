@@ -87,6 +87,27 @@ podman run --rm -v "$PWD":/src:Z -w /src registry.fedoraproject.org/fedora:44 ba
   packaging/fedora/build-rpm'
 ```
 
+## Cutting a release
+
+A release must ship every package `muhos.spec` has a hard `Requires:` on —
+today that is Quickshell, Matugen and the two WhiteSur themes alongside
+`muhos` itself. `muhos` alone cannot be installed (dnf fails to resolve the
+transaction). `packaging/fedora/release` builds all of them and writes
+`SHA256SUMS` over the directory, so run it once per supported Fedora in
+containers and upload the union:
+
+```sh
+mkdir -p release-assets
+for dist in 44 45; do
+  podman run --rm -v "$PWD":/src:Z -v "$PWD/release-assets":/out:Z \
+    -w /src registry.fedoraproject.org/fedora:$dist bash -c '
+      dnf -y install rpm-build systemd-rpm-macros git python3 cargo curl xz tar &&
+      git config --global --add safe.directory /src &&
+      packaging/fedora/release /out'
+done
+gh release create vX.Y.Z --notes-file notes.md release-assets/*.rpm release-assets/SHA256SUMS
+```
+
 ## Removing
 
 ```sh

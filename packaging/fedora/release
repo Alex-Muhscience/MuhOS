@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# MuhOS: build every package a release ships and assemble the release assets.
+#
+#   packaging/fedora/release <outdir>
+#
+# Builds muhos.spec plus the companion packages users need at install time
+# (Quickshell, Matugen, the two WhiteSur themes — the muhos package has hard
+# Requires: on them, so a release without them cannot be installed). Run it
+# once inside a fedora:44 container and once inside a fedora:45 container,
+# both pointing at the same outdir; each run adds its distro's RPMs and
+# rewrites SHA256SUMS over everything present. Then:
+#
+#   gh release create vX.Y.Z --notes-file notes.md <outdir>/*.rpm <outdir>/SHA256SUMS
+#
+# Needs what build-rpm and build-external need (rpm-build, dnf, cargo for the
+# Matugen vendor tarball); run as root in the containers. See
+# packaging/fedora/README.fedora.md.
+
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")" && pwd)"
+out="$(realpath -m "${1:?usage: release <outdir>}")"
+mkdir -p "$out"
+
+# muhos itself.
+"$here/build-rpm" "$out" >/dev/null
+
+# The WhiteSur themes: small, noarch.
+"$here/build-external" "$here/whitesur/whitesur-gtk-theme.spec" "$out" >/dev/null
+"$here/build-external" "$here/whitesur/whitesur-icon-theme.spec" "$out" >/dev/null
+
+# Matugen needs its vendor tarball generated first (cargo vendor).
+matugen_version="$(rpmspec -q --qf '%{version}' "$here/matugen/matugen.spec")"
+vendor="$(mktemp -d)"
+trap 'rm -rf "$vendor"' EXIT
+"$here/matugen/make-vendor-tarball" "$matugen_version" "$vendor" >/dev/null
+"$here/build-external" "$here/matugen/matugen.spec" "$out" "$vendor" >/dev/null
+
+"$here/build-external" "$here/quickshell/quickshell.spec" "$out" >/dev/null
+
+# SHA256SUMS over every RPM in outdir: safe to re-run per distro, the sums
+# cover the union of what has been built so far.
+( cd "$out" && sha256sum -- *.rpm > SHA256SUMS )
+
+echo "release assets in $out:"
+ls -1 "$out"
