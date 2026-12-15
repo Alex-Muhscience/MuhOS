@@ -25,7 +25,7 @@ import sys
 import urllib.request
 
 REPO = "Alex-Muhscience/MuhOS"
-MUHOS = re.compile(r"^muhos-.*\.noarch\.rpm$")
+MUHOS = re.compile(r"^muhos-\d.*\.(noarch|x86_64|aarch64)\.rpm$")
 
 
 def releases():

@@ -75,7 +75,7 @@ attached to GitHub releases. For testing:
 
 ```sh
 sudo dnf copr enable lionheartp/Hyprland
-sudo dnf install ./quickshell-*.rpm ./matugen-*.rpm ./whitesur-*.noarch.rpm ./muhos-*.noarch.rpm
+sudo dnf install ./quickshell-*.rpm ./matugen-*.rpm ./whitesur-*.noarch.rpm ./muhos-*.x86_64.rpm
 ```
 
 ## Building

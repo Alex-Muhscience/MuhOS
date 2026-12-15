@@ -62,7 +62,7 @@ for a in r.get("assets", []):
     n = a["name"]
     if ".fc" + fc + "." in n:
         total += a.get("size") or 0
-    m = re.match(r"muhos-(\d[^-]*-[^-]+?)\.fc" + fc + r"\.noarch\.rpm$", n)
+    m = re.match(r"muhos-(\d[^-]*-[^-]+?)\.fc" + fc + r"\.(noarch|x86_64|aarch64)\.rpm$", n)
     if m:
         version = m.group(1)
 if not version:
