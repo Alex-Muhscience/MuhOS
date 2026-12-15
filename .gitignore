@@ -9,3 +9,6 @@ __pycache__/
 
 .omc/
 /rpmbuild-out/
+
+# Local release-asset staging (packaging/fedora/release output)
+/release-assets/

@@ -14,11 +14,14 @@ License:        AGPL-3.0-or-later AND OFL-1.1 AND MIT AND Apache-2.0 AND Bitstre
 URL:            https://github.com/Alex-Muhscience/MuhOS
 Source0:        %{name}-%{version}.tar.gz
 
-BuildArch:      noarch
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  python3
 BuildRequires:  bash
 BuildRequires:  desktop-file-utils
+
+# The bundled titlebars.so is built without -g; without this rpm fails
+# on the empty debugsource file list.
+%global debug_package %{nil}
 
 # Versions the upstream base release was tested with (its Nix pin).
 # Fedora 44 and 45 ship older Quickshell/Matugen and no Hyprland; Quickshell
@@ -26,6 +29,9 @@ BuildRequires:  desktop-file-utils
 Requires:       quickshell >= 0.3.2
 Requires:       matugen >= 4
 Requires:       hyprland >= 0.56
+# The title-bar plugin is an ELF binary, so it lives in its own arch
+# subpackage; the rest of muhos stays noarch.
+Requires:       %{name}-titlebars%{?_isa} = %{version}-%{release}
 # Hyprland's own dialogs (app-not-responding, permission prompts); Hyprland
 # warns at login when it is missing. Same COPR as Hyprland.
 Requires:       hyprland-guiutils
@@ -114,6 +120,17 @@ MuhOS is a Fedora-focused desktop shell for the Hyprland compositor, built on
 Quickshell. It is a modified version of Serpantinum %{upstream_version} by
 Illia Miroshnichenko. MuhOS adds a login session entry, runs the shell as a
 systemd user service, and never modifies existing compositor configuration.
+
+%package titlebars
+Summary: Hyprland title-bar plugin for MuhOS
+Requires:       hyprland >= 0.56
+License:        AGPL-3.0-or-later
+
+%description titlebars
+The hyprbars plugin (omarchy-hyprland-titlebars) that draws a title bar with
+close, minimise and zoom buttons on windows that request server-side
+decorations. Built for the Hyprland version in Requires: above; see
+packaging/fedora/hypr/titlebars/README.md for rebuilding it.
 
 %prep
 %autosetup
@@ -228,7 +245,6 @@ dconf update &>/dev/null || :
 %dir %{_sysconfdir}/muhos
 %ghost %config(noreplace) %{_sysconfdir}/muhos/update.conf
 %{_libexecdir}/%{name}/
-%{_libdir}/%{name}/titlebars.so
 %{_datadir}/%{name}/
 %{_datadir}/wayland-sessions/muhos.desktop
 %{_datadir}/applications/muhos-settings.desktop
@@ -243,6 +259,10 @@ dconf update &>/dev/null || :
 %dir %{_sysconfdir}/dconf/db/muhos.d
 %{_sysconfdir}/dconf/db/muhos.d/00-muhos
 %ghost %verify(not md5 size mtime mode) %{_sysconfdir}/dconf/db/muhos
+
+%files titlebars
+%license LICENSE.md
+%{_libdir}/%{name}/titlebars.so
 
 %changelog
 * Tue Dec 15 2026 MuhOS contributors - 0.1.4-1
