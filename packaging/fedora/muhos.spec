@@ -149,7 +149,7 @@ echo 'require("config/muhos")' >> "$share/hypr/hyprland.lua"
 # hyprbars plugin (title bars for apps without CSD); see
 # packaging/fedora/hypr/titlebars/README.md — must be rebuilt for the
 # Hyprland version in Requires: above.
-install -Dm 0755 packaging/fedora/hypr/titlebars/titlebars.so "%{_libdir}/%{name}/titlebars.so"
+install -Dm 0755 packaging/fedora/hypr/titlebars/titlebars.so "%{buildroot}%{_libdir}/%{name}/titlebars.so"
 install -Dm 0644 packaging/fedora/hypr/hyprland.lua "$share/skel/hyprland.lua"
 install -Dm 0644 config/serpantinum/settings.json "$share/defaults/settings.json"
 
