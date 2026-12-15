@@ -3,7 +3,7 @@
 # MuhOS: install-level tests for the Fedora RPM. Run as root in a disposable
 # fedora:44 container:
 #
-#   tests/fedora/test-package.sh /path/to/muhos-*.noarch.rpm [other.rpm...]
+#   tests/fedora/test-package.sh /path/to/muhos-*.rpm [other.rpm...]
 #
 # Pass any MuhOS-built dependency RPMs after the
 # muhos RPM so their checks can pass.

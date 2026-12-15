@@ -48,4 +48,4 @@ jobs:
       - name: rpmlint
         run: rpmlint out/*.rpm || true
       - name: Package tests
-        run: tests/fedora/test-package.sh out/muhos-*.noarch.rpm
+        run: tests/fedora/test-package.sh out/muhos-*.x86_64.rpm

@@ -35,7 +35,7 @@ PanelWindow {
         { sep: true },
         { text: t("settings", "System Settings…"), run: () => MuhosCommands.toggle("guide") },
         { text: t("search", "Search…"), shortcut: "⌘D", run: () => MuhosCommands.toggle("launcher") },
-        { text: t("feedback", "Send Feedback…"), run: () => Quickshell.execDetached(["xdg-open", "https://alex-muhscience.github.io/MuhOS/feedback.html"]) },
+        { text: t("feedback", "Send Feedback…"), run: () => Qt.openUrlExternally("https://alex-muhscience.github.io/MuhOS/feedback.html") },
         { sep: true },
         { text: t("sleep", "Sleep"), run: () => MuhosState.run("suspend") },
         { text: t("restart", "Restart"), run: () => MuhosState.run("reboot") },

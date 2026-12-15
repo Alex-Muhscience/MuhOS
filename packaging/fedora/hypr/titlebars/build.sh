@@ -39,7 +39,7 @@ HYPRLAND_REPO="https://github.com/hyprwm/Hyprland"
 HYPR_PREFIX="${HYPR_PREFIX:-/tmp/hypr-root/usr}"
 
 mkdir -p "$out"
-git clone --depth 1 "$TITLEBARS_REPO" "$work/titlebars"
+git clone --depth 1 --branch "$TITLEBARS_REF" "$TITLEBARS_REPO" "$work/titlebars"
 git clone --depth 1 --branch "$HYPRLAND_TAG" "$HYPRLAND_REPO" "$work/hypr-src"
 
 inc="$HYPR_PREFIX/include"
@@ -67,8 +67,13 @@ cp -a "$work/hypr-src/src/version.h" "$inc/hyprland/src/version.h" 2>/dev/null |
 cp -a "$work/hypr-src/protocols/"*.hpp "$work/hypr-src/protocols/"*.cpp \
       "$inc/hyprland/protocols/" 2>/dev/null || true
 
-export PKG_CONFIG_SYSROOT_DIR="$(dirname "$HYPR_PREFIX")"
+PKG_CONFIG_SYSROOT_DIR="$(dirname "$HYPR_PREFIX")"
+export PKG_CONFIG_SYSROOT_DIR
 export PKG_CONFIG_PATH="$HYPR_PREFIX/lib64/pkgconfig"
+
+# pkg-config output is a list of flags; keep it as an array so words are
+# not re-split.
+mapfile -t pkg_flags < <(pkg-config --cflags --libs libdrm libinput libudev pixman-1 wayland-server xkbcommon)
 
 g++ -std=c++23 -O2 -fPIC -fno-gnu-unique -shared \
   -o "$out/titlebars.so" \
@@ -77,7 +82,7 @@ g++ -std=c++23 -O2 -fPIC -fno-gnu-unique -shared \
   "$work/titlebars/decorationMode.cpp" \
   -I"$work/titlebars" -I"$inc" \
   -I"$inc/hyprland/src" -I"$inc/hyprland/protocols" \
-  $(pkg-config --cflags --libs libdrm libinput libudev pixman-1 wayland-server xkbcommon) \
+  "${pkg_flags[@]}" \
   -L"$HYPR_PREFIX/lib64" -Wl,-rpath,"$HYPR_PREFIX/lib64"
 
 echo "built $out/titlebars.so"
