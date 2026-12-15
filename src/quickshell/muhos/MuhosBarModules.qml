@@ -69,11 +69,24 @@ Row {
             height: root.height
             visible: mod.effectiveVisible
 
+            // The faces use the theme's palette, but the menu bar is
+            // transparent, so they need a themed surface to stay legible on
+            // any wallpaper (like upstream's pills on the solid bar).
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: MuhosStyle.s(2)
+                radius: height / 2
+                color: Qt.alpha(ThemeBackend.base, MuhosStyle.solid ? 1.0 : 0.8)
+                border.width: 1
+                border.color: MuhosStyle.hairline
+            }
+
             BarModule {
                 id: mod
                 moduleId: slot.modelData
                 barWindow: host
-                // Drawn straight on the transparent menu bar, without upstream's pill.
+                // Upstream's own pill stays off; the themed capsule above is
+                // the backdrop instead.
                 isSolid: true
                 distinctPills: false
                 targetX: 0
