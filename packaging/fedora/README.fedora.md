@@ -94,7 +94,7 @@ today that is Quickshell, Matugen and the two WhiteSur themes alongside
 `muhos` itself. `muhos` alone cannot be installed (dnf fails to resolve the
 transaction). `packaging/fedora/release` builds all of them and writes
 `SHA256SUMS` over the directory, so run it once per supported Fedora in
-containers and upload the union:
+containers. Verify the final asset set after both builds and before uploading:
 
 ```sh
 mkdir -p release-assets
@@ -105,6 +105,7 @@ for dist in 44 45; do
       git config --global --add safe.directory /src &&
       packaging/fedora/release /out'
 done
+sha256sum --check --strict release-assets/SHA256SUMS
 gh release create vX.Y.Z --notes-file notes.md release-assets/*.rpm release-assets/SHA256SUMS
 ```
 
