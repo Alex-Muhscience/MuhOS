@@ -184,7 +184,8 @@ when you log in, and leaves GNOME exactly as it was.
 - **App grid.** Every installed app as a large icon over the blurred
   desktop, sorted by name, in pages as in Launchpad (swipe, scroll, the
   page dots or the arrow keys turn them), with search. Press and hold an
-  icon to move it. The dock stays visible above it, and
+  icon to move it; drag an app onto another to group them into a folder.
+  The dock stays visible above it, and
   opening an app closes it.
 
 <br clear="right">
@@ -227,8 +228,9 @@ when you log in, and leaves GNOME exactly as it was.
   fills the space between the menu bar and the dock but stays an ordinary
   window, so other windows can still come in front of it. Minimise with
   <kbd>Super</kbd>+<kbd>M</kbd> or the app menu and restore from the dock
-  (apps' own title bars only have close and zoom: Hyprland ignores their
-  minimise requests). Apps use the WhiteSur GTK theme and icons and the
+  (apps without their own title bar get MuhOS's, with close, minimise and
+  zoom buttons; apps' own title bars have close and zoom only: Hyprland
+  ignores their minimise requests). Apps use the WhiteSur GTK theme and icons and the
   Inter font, in the MuhOS session only. In dark mode, apps use GNOME's own dark style, because
   WhiteSur's dark variant doesn't display GNOME 50 apps correctly yet.
 - **Themes and colours.** New users start with the macOS theme and two

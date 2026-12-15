@@ -61,6 +61,8 @@ Base: upstream Serpantinum v2.2.13 (snapshot `muhos-upstream-v2.2.13`). Labels a
 - Menu bar: include centre modules in the window mask (308d212)
 - Dock: GNOME-style window previews and raise on focus (4a7bbc3)
 - Focus: raise with alter_zorder, bring_to_top takes no window (3f224e2)
+- Feedback page and in-OS entry points (baf38a8)
+- App grid folders: drag an app onto another to group them (3804ef9)
 
 ## Fedora-specific
 
@@ -122,6 +124,8 @@ Base: upstream Serpantinum v2.2.13 (snapshot `muhos-upstream-v2.2.13`). Labels a
 - muhos 0.1.2 (2bcff15)
 - Windows: real cascade, restore to home workspace, raise fixes (7ef5671)
 - muhos 0.1.3 (5af418f)
+- release script and docs for cutting releases (7618e23)
+- Title bars for apps without client-side decorations (12b89c7)
 
 ## MuhOS branding
 
@@ -224,6 +228,7 @@ Base: upstream Serpantinum v2.2.13 (snapshot `muhos-upstream-v2.2.13`). Labels a
 - Regenerate CHANGES-FROM-UPSTREAM.md (1286b58)
 - Regenerate CHANGES-FROM-UPSTREAM.md (33bb1e4)
 - Regenerate CHANGES-FROM-UPSTREAM.md (fc31180)
+- Regenerate CHANGES-FROM-UPSTREAM.md (c2a0c2e)
 
 ## Upstream files changed by MuhOS
 

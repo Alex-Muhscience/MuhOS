@@ -4,7 +4,7 @@
 %global upstream_version 2.2.13
 
 Name:           muhos
-Version:        0.1.3
+Version:        0.1.4
 Release:        1%{?dist}
 Summary:        Desktop shell for Hyprland on Fedora, based on Serpantinum
 
@@ -245,6 +245,15 @@ dconf update &>/dev/null || :
 %ghost %verify(not md5 size mtime mode) %{_sysconfdir}/dconf/db/muhos
 
 %changelog
+* Tue Dec 15 2026 MuhOS contributors - 0.1.4-1
+- App grid folders: drag an app onto another to group them into a
+  folder; click to open, drag out to remove
+- Title bars for apps without client-side decorations (Qt, Electron,
+  X11): a hyprbars plugin draws a bar with close, minimise and zoom
+  buttons on windows that request server-side decorations
+- Feedback entry points: Send Feedback in the logo menu and guide,
+  backed by a new feedback page on the website
+
 * Wed Nov 25 2026 MuhOS contributors - 0.1.3-1
 - Windows cascade like Windows 11: each new window opens a step down and
   right of the previous one, so several windows of the same app no longer
