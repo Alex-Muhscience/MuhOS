@@ -1,0 +1,59 @@
+name: COPR
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: copr-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Fedora ${{ matrix.fedora }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        fedora: ["44", "45"]
+    container: registry.fedoraproject.org/fedora:${{ matrix.fedora }}
+    env:
+      COPR_PROJECT: ${{ vars.COPR_PROJECT }}
+      FEDORA_VERSION: ${{ matrix.fedora }}
+    steps:
+      - name: Install build and publishing tools
+        run: dnf -y install copr-cli rpm-build systemd-rpm-macros git python3 cargo curl xz tar dnf-plugins-core
+      - uses: actions/checkout@v4
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Validate COPR project
+        run: |
+          if [ -z "${COPR_PROJECT:-}" ]; then
+            echo "::error::Set the COPR_PROJECT repository variable to owner/project."
+            exit 1
+          fi
+      - name: Build release source RPMs
+        run: packaging/fedora/release "$RUNNER_TEMP/rpms"
+      - name: Submit packages to COPR
+        env:
+          COPR_CONFIG: ${{ secrets.COPR_CONFIG }}
+        run: |
+          if [ -z "${COPR_CONFIG:-}" ]; then
+            echo "::error::Set the COPR_CONFIG GitHub Actions secret."
+            exit 1
+          fi
+          umask 077
+          install -d "$HOME/.config"
+          printf '%s\n' "$COPR_CONFIG" > "$HOME/.config/copr"
+          for package in whitesur-gtk-theme whitesur-icon-theme quickshell matugen muhos; do
+            srpm="$(find "$RUNNER_TEMP/rpms" -maxdepth 1 -type f -name "$package-*.src.rpm" -print -quit)"
+            if [ -z "$srpm" ]; then
+              echo "::error::Missing source RPM for $package"
+              exit 1
+            fi
+            copr-cli build --chroot "fedora-${FEDORA_VERSION}-x86_64" "$COPR_PROJECT" "$srpm"
+          done

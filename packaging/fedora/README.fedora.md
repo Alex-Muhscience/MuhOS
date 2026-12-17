@@ -111,6 +111,30 @@ sha256sum --check --strict release-assets/SHA256SUMS
 gh release create vX.Y.Z --notes-file notes.md release-assets/*.rpm release-assets/SHA256SUMS
 ```
 
+## Publishing to COPR
+
+The `COPR` GitHub Actions workflow builds and submits source RPMs for Fedora
+44 and 45 when a GitHub release is published. It builds WhiteSur, Quickshell,
+and Matugen before MuhOS so the dependencies are available in the COPR repo.
+COPR builds and signs the binary RPMs for each matching chroot; no private
+signing key is stored in GitHub.
+
+To enable publishing:
+
+1. Create a Fedora Account System account, sign in at
+   [COPR](https://copr.fedorainfracloud.org/), and create a project with the
+   `fedora-44-x86_64` and `fedora-45-x86_64` chroots.
+2. In the repository's **Settings → Secrets and variables → Actions**, add
+   the repository variable `COPR_PROJECT` as `owner/project` and the secret
+   `COPR_CONFIG` using the generated configuration from
+   [the COPR API page](https://copr.fedorainfracloud.org/api/). Do not share
+   the token in chat or commit the config file.
+3. Use **Actions → COPR → Run workflow** to test publishing. Published
+   GitHub releases trigger the same workflow automatically.
+
+Users still need the separate `lionheartp/Hyprland` COPR for Hyprland and
+`hyprland-guiutils`, as documented above.
+
 ## Removing
 
 ```sh
