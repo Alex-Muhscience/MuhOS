@@ -58,8 +58,11 @@ Variants {
             left: true
             right: true
         }
-        // Tall enough for the expanded island; only the bar band is reserved.
-        implicitHeight: MuhosStyle.barBand + MuhosStyle.islandOpenHeight
+        // Keep the layer surface tight around the band and animated island.
+        implicitHeight: Math.max(
+            MuhosStyle.barBand,
+            island.height + MuhosStyle.s(atBottom ? 8 : 4)
+        )
         exclusiveZone: hidden ? 0 : MuhosStyle.barBand
         WlrLayershell.namespace: "muhos-bar"
         WlrLayershell.layer: WlrLayer.Top

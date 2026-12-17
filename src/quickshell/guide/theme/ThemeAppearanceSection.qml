@@ -34,6 +34,33 @@ SettingsBlob {
 
     SettingsRow {
         rootObj: section.tab.rootObj
+        settingId: "mode"
+        icon: "󰏘"
+        title: section.tr("guide.theme.mode.title", "Appearance mode")
+        description: section.tr("guide.theme.mode.desc", "Choose light or dark for MuhOS and apps")
+        searchKeywords: "appearance mode light dark"
+
+        Switch {
+            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+            implicitWidth: section.rootObj.s(180)
+            implicitHeight: section.rootObj.s(32)
+            options: [
+                section.tr("guide.theme.mode.light", "Light"),
+                section.tr("guide.theme.mode.dark", "Dark")
+            ]
+            currentIndex: MuhosState.darkStyle ? 1 : 0
+            accentColor: ThemeBackend.mauve
+            baseColor: ThemeBackend.surface1
+            textColor: ThemeBackend.text
+            activeTextColor: ThemeBackend.crust
+            onValueChanged: function(index) {
+                MuhosState.setDarkStyle(index === 1);
+            }
+        }
+    }
+
+    SettingsRow {
+        rootObj: section.tab.rootObj
         settingId: "accent"
         icon: "󰏘"
         title: section.tr("guide.theme.accent.title", "Accent colour")

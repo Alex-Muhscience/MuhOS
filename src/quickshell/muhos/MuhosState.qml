@@ -254,8 +254,11 @@ QtObject {
         if (!id) { entry.execute(); return; }
         _launchCount++;
         const unit = "app-muhos-" + id.replace(/[^A-Za-z0-9_.:-]/g, "_") + "-" + Date.now() + "-" + _launchCount + ".scope";
+        const appTheme = Quickshell.env("DCONF_PROFILE") === "muhos"
+            ? (darkStyle ? ["-u", "GTK_THEME"] : ["GTK_THEME=WhiteSur-Light"])
+            : [];
         Quickshell.execDetached(["systemd-run", "--user", "--scope", "--quiet", "--collect",
-                                 "--slice=app.slice", "--unit=" + unit, "--", "gtk-launch", id]);
+                                 "--slice=app.slice", "--unit=" + unit, "--", "env"].concat(appTheme, ["gtk-launch", id]));
     }
 
     // Dark style: the theme mode. With colours from the wallpaper (Matugen),
@@ -267,12 +270,15 @@ QtObject {
     readonly property bool darkStyle: (Config.getSetting("theme", {}).mode || "dark") === "dark"
     function setDarkStyle(on) {
         const mode = on ? "dark" : "light";
-        // Apps follow too, but only through MuhOS's own dconf profile (set by
-        // muhos-session), never the user's GNOME settings, and only while no
-        // GTK_THEME is forced: WhiteSur breaks under the dark colour scheme, so
-        // a session started light switches its apps at the next login.
-        if (Quickshell.env("DCONF_PROFILE") === "muhos" && !Quickshell.env("GTK_THEME"))
+        // Keep GTK apps in MuhOS's private profile in step with the shell.
+        // WhiteSur Dark is incompatible with GNOME 50, so use Adwaita there.
+        if (Quickshell.env("DCONF_PROFILE") === "muhos") {
             Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", on ? "prefer-dark" : "default"]);
+            Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme", on ? "Adwaita" : "WhiteSur-Light"]);
+            Quickshell.execDetached(on
+                ? ["dbus-update-activation-environment", "--systemd", "GTK_THEME="]
+                : ["dbus-update-activation-environment", "--systemd", "GTK_THEME=WhiteSur-Light"]);
+        }
         // MuhOS's wallpapers come in light and dark versions (name-light.jpg,
         // name-dark.jpg): switch to the one for the new mode if it exists.
         let current = "";

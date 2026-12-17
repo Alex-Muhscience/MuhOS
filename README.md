@@ -232,7 +232,10 @@ when you log in, and leaves GNOME exactly as it was.
   zoom buttons; apps' own title bars have close and zoom only: Hyprland
   ignores their minimise requests). Apps use the WhiteSur GTK theme and icons and the
   Inter font, in the MuhOS session only. In dark mode, apps use GNOME's own dark style, because
-  WhiteSur's dark variant doesn't display GNOME 50 apps correctly yet.
+  WhiteSur's dark variant doesn't display GNOME 50 apps correctly yet. The
+  Dark Style switch in the Control Centre or Settings → Theme changes GTK
+  apps to GNOME's dark style too; newly launched apps use the selected mode,
+  while already-open apps may need restarting.
 - **Themes and colours.** New users start with the macOS theme and two
   original macOS-style wallpapers, light and dark. Choose another preset, or
   colours generated from your wallpaper (Matugen), and one of ten accent
@@ -526,8 +529,9 @@ Check that Hyprland installed; it comes from the COPR the installer enables:
 <summary><b>Apps look like GNOME in dark mode</b></summary>
 
 Expected for now: in dark mode apps use GNOME's own dark style, because
-WhiteSur's dark variant doesn't display GNOME 50 apps correctly. If you
-switch Dark Style while apps use WhiteSur, they change at your next login.
+WhiteSur's dark variant doesn't display GNOME 50 apps correctly. Newly
+launched apps follow the Dark Style switch; already-open apps may need
+restarting to pick up the change.
 
 </details>
 
@@ -633,12 +637,17 @@ several runs). Reports are in [bench/results/](bench/results/).
 | New welcome screen (0.1.0-0.5) | Shell CPU while the first-run screen shows: 130% → 0.5% of a core |
 | New menu bar (0.1.0-0.10) | Idle shell CPU 0.52% → 0.07%; shell memory 503 → 473 MiB |
 | Glass design (0.1.0-0.12) | No measurable change: shell 0.07%, 473 MiB; Hyprland 203 MiB |
+| Layer blur (Fedora 44 VM, Hyprland 0.56.2) | Idle Hyprland PSS 200.3 MiB with blur, 182.8 MiB without (-17.5 MiB) |
 | Equaliser on PipeWire (0.1.0-0.15) | Engine 4.9 MiB and 1.3% of a core, where EasyEffects used 119.8 MiB and 2.25% ([report](bench/results/2026-11-24-vm-eq-easyeffects-vs-filterchain.md)) |
 
-Known issue: Hyprland's own memory grew from 175 MiB (0.1.0-0.1) to 203 MiB
-(0.1.0-0.11); the cause is still being looked for. Not measured yet: the blur's
-cost on a real GPU while windows move under the glass, and the macOS look
-added in 0.1.0-0.14.
+A controlled idle A/B found no evidence of a leak: disabling the configured
+layer blur reduced Hyprland PSS by 17.5 MiB. Tightening the idle bar surface
+reduced it by only 0.7 MiB, so the blur allocation is the main measured cost.
+We keep the blur for its appearance. These Fedora 44 VM numbers use software
+rendering; blur performance on a real GPU while windows move under glass, and
+the macOS look added in 0.1.0-0.14, are not measured. The current release is
+also running on real hardware with a GPU; this is a qualitative smoke test,
+not a measured GPU benchmark.
 
 ## Building and testing
 
@@ -690,9 +699,12 @@ MuhOS installed, checks the login session and runs the benchmarks
 - [x] macOS look: logo menu, floating windows, WhiteSur apps and icons, accent colours
 - [x] Equaliser on PipeWire, app grid, one-command installer, website
 - [x] Fedora 45
-- [ ] Validate on real hardware (Intel, AMD, NVIDIA, hybrid graphics)
-- [ ] Music, network, wallpaper and settings windows in the glass style
-- [ ] Find and fix Hyprland's memory growth
+- [x] Real-hardware run on Fedora 45 with Intel UHD + NVIDIA RTX 3070
+  hybrid graphics; both renderers verified
+- [x] Music, network, wallpaper and settings windows in the glass style
+- [x] Investigate Hyprland memory growth; characterize the blur's expected
+  compositor cost and retain it for appearance (no leak indicated by the A/B)
+- [ ] Validate AMD GPUs and additional hybrid-graphics systems
 - [ ] Sign the packages and publish them in a COPR repository
 
 ## Contributing

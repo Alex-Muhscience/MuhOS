@@ -48,6 +48,8 @@ makes apps read and write their GNOME/GTK settings in
 GNOME settings. In light mode `GTK_THEME` gives libadwaita apps WhiteSur;
 in dark mode it is left unset and apps use libadwaita's own dark style,
 because WhiteSur's dark variant does not render GNOME 50 apps correctly.
+Changing Dark Style updates this profile and newly launched apps; already-open
+apps may need restarting to pick up the change.
 When the session ends, both are cleared from
 the systemd user manager, so a GNOME session started afterwards is
 unaffected.

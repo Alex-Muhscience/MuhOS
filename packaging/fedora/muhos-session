@@ -84,15 +84,26 @@ export PATH="$libexecdir:$PATH"
 unset GTK_THEME
 [ -e /etc/dconf/profile/muhos ] && export DCONF_PROFILE=muhos
 # WhiteSur's dark variant does not render libadwaita (GNOME 50) apps
-# correctly, so in dark mode apps use libadwaita's own dark style instead.
+# correctly, so in dark mode apps use GNOME's Adwaita theme and dark scheme.
 mode="$(jq -r '.theme.mode // "dark"' "$settings" 2>/dev/null || echo dark)"
 if [ "$mode" = light ]; then
     [ -d /usr/share/themes/WhiteSur-Light ] && export GTK_THEME=WhiteSur-Light
     scheme=default
+    gtk_theme=WhiteSur-Light
 else
     scheme=prefer-dark
+    gtk_theme=Adwaita
 fi
-[ "${DCONF_PROFILE:-}" = muhos ] && { gsettings set org.gnome.desktop.interface color-scheme "$scheme" 2>/dev/null || true; }
+if [ "${DCONF_PROFILE:-}" = muhos ]; then
+    gsettings set org.gnome.desktop.interface color-scheme "$scheme" 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme" 2>/dev/null || true
+    if [ -n "${GTK_THEME:-}" ]; then
+        activation_gtk_theme="$GTK_THEME"
+    else
+        activation_gtk_theme=""
+    fi
+    dbus-update-activation-environment --systemd "DCONF_PROFILE=$DCONF_PROFILE" "GTK_THEME=$activation_gtk_theme" 2>/dev/null || true
+fi
 
 # When the session ends (normally, or by a signal such as a forced logout),
 # take the shell down and don't leave MuhOS's settings profile and theme in
@@ -101,6 +112,7 @@ fi
 # killed while the shell is stopping.
 # shellcheck disable=SC2329  # invoked by the EXIT trap below
 cleanup() {
+    dbus-update-activation-environment --systemd DCONF_PROFILE=user GTK_THEME= 2>/dev/null || true
     systemctl --user unset-environment DCONF_PROFILE GTK_THEME 2>/dev/null || true
     systemctl --user stop --no-block muhos-session.target 2>/dev/null || true
 }
