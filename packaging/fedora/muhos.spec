@@ -4,7 +4,7 @@
 %global upstream_version 2.2.13
 
 Name:           muhos
-Version:        0.1.4
+Version:        0.1.5
 Release:        1%{?dist}
 Summary:        Desktop shell for Hyprland on Fedora, based on Serpantinum
 
@@ -265,6 +265,16 @@ dconf update &>/dev/null || :
 %{_libdir}/%{name}/titlebars.so
 
 %changelog
+* Thu Dec 17 2026 MuhOS contributors - 0.1.5-1
+- Update checks work for package installs again: the release matcher
+  accepts arch RPMs (the package went x86_64 with the titlebars
+  subpackage) and the background timers check GitHub instead of
+  reporting the installed version as remote
+- Menu-bar modules get a subtle themed capsule so the upstream faces
+  stay legible on bright and dark wallpapers
+- Settings > Theme: light/dark appearance switch that also switches
+  the GTK theme of MuhOS apps
+
 * Tue Dec 15 2026 MuhOS contributors - 0.1.4-1
 - App grid folders: drag an app onto another to group them into a
   folder; click to open, drag out to remove
