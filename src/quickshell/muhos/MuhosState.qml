@@ -273,11 +273,10 @@ QtObject {
         // Keep GTK apps in MuhOS's private profile in step with the shell.
         // WhiteSur Dark is incompatible with GNOME 50, so use Adwaita there.
         if (Quickshell.env("DCONF_PROFILE") === "muhos") {
-            Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", on ? "prefer-dark" : "default"]);
-            Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme", on ? "Adwaita" : "WhiteSur-Light"]);
-            Quickshell.execDetached(on
-                ? ["dbus-update-activation-environment", "--systemd", "GTK_THEME="]
-                : ["dbus-update-activation-environment", "--systemd", "GTK_THEME=WhiteSur-Light"]);
+            Quickshell.execDetached(["bash", "-c",
+                "gsettings set org.gnome.desktop.interface color-scheme " + (on ? "prefer-dark" : "default") +
+                " && gsettings set org.gnome.desktop.interface gtk-theme " + (on ? "Adwaita" : "WhiteSur-Light") +
+                " && dbus-update-activation-environment --systemd GTK_THEME=" + (on ? "" : "WhiteSur-Light")]);
         }
         // MuhOS's wallpapers come in light and dark versions (name-light.jpg,
         // name-dark.jpg): switch to the one for the new mode if it exists.
